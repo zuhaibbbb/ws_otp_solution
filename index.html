@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha Tricks Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:black;
+color:#00ffcc;
+text-align:center;
+overflow:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+.container{
+margin-top:70px;
+position:relative;
+z-index:2;
+}
+
+h1{
+font-family:'Orbitron',sans-serif;
+font-size:38px;
+letter-spacing:3px;
+text-shadow:0 0 20px #00ffcc;
+}
+
+.notice{
+margin-top:10px;
+font-size:14px;
+color:#00ffaa;
+}
+
+input{
+padding:12px;
+width:270px;
+border-radius:10px;
+border:1px solid #00ffcc;
+background:rgba(0,0,0,0.6);
+color:#00ffcc;
+font-size:16px;
+margin-top:25px;
+outline:none;
+}
+
+.btn{
+display:block;
+width:270px;
+margin:15px auto;
+padding:13px;
+border-radius:12px;
+border:1px solid rgba(0,255,200,0.6);
+cursor:pointer;
+font-weight:500;
+color:#00ffcc;
+background:rgba(0,0,0,0.4);
+transition:0.3s;
+text-decoration:none;
+}
+
+.btn:hover{
+background:rgba(0,255,200,0.2);
+box-shadow:0 0 15px #00ffcc;
+transform:scale(1.05);
+}
+
+.footer{
+position:fixed;
+bottom:10px;
+width:100%;
+font-size:14px;
+color:#aaa;
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+<h1>ALPHA TRICKS HUB</h1>
+
+<div class="notice">
+1 MINUTE WAIT KRO! 1 MINT KE BAD PROBLEM FIX HOJAI GI INSHA ALLAH ❤️
+</div>
+
+<input type="text" id="numberInput" placeholder="Enter Number Here">
+
+<a class="btn" onclick="sendMail()">SEND MAIL</a>
+
+<a class="btn" href="https://whatsapp.com/channel/0029VbA69WrChq6ENBjyOZ01" target="_blank">JOIN CHANNEL</a>
+
+<a class="btn" href="https://chat.whatsapp.com/EoAvGIWDQhGHvCY564e17j" target="_blank">JOIN GROUP</a>
+
+<a class="btn" href="https://wa.me/923143477233?text=HLW" target="_blank">CONTACT OWNER</a>
+
+</div>
+
+<div class="footer">
+Developed By Alpha & Silver
+</div>
+
+<script>
+function sendMail(){
+var num=document.getElementById("numberInput").value;
+
+var subject="WhatsApp Problem";
+var body="WhatsApp! Я хотел бы подать апелляцию по поводу проблемы с моим номером WhatsApp При попытке зарегистрировать номер постоянно появляется сообщение «Вход недоступен» Пожалуйста, помогите мой номер "+num;
+
+window.location.href="mailto:android_web@support.whatsapp.com?subject="
++encodeURIComponent(subject)
++"&body="+encodeURIComponent(body);
+}
+
+/* Matrix Background */
+var canvas=document.getElementById("matrix");
+var ctx=canvas.getContext("2d");
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+
+var letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+letters=letters.split("");
+
+var fontSize=14;
+var columns=canvas.width/fontSize;
+var drops=[];
+
+for(var x=0;x<columns;x++) drops[x]=1;
+
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.08)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#00ffcc";
+ctx.font=fontSize+"px monospace";
+
+for(var i=0;i<drops.length;i++){
+var text=letters[Math.floor(Math.random()*letters.length)];
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975)
+drops[i]=0;
+
+drops[i]++;
+}
+}
+setInterval(draw,33);
+</script>
+
+</body>
+</html>
